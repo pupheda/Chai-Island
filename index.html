@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mini Chao Garden</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #1a241b;
+      color: #f4f7f4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Top Header & Stats */
+    header {
+      padding: 10px 14px 8px;
+      background: #141c15;
+      border-bottom: 1px solid #2b3c2d;
+      flex-shrink: 0;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .align-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .align-neutral { background: #3b4f41; color: #d8f5e0; }
+    .align-hero { background: #1e4b6e; color: #90e0ff; }
+    .align-dark { background: #4c1d32; color: #ff8fb8; }
+
+    /* Alignment Bar */
+    .align-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: #a9bca9;
+      margin-bottom: 8px;
+    }
+    .align-track {
+      position: relative;
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d8d 0%, #3b4f41 50%, #4cc9f0 100%);
+    }
+    .align-marker {
+      position: absolute;
+      top: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #141c15;
+      transform: translateX(-50%);
+      transition: left 0.25s ease;
+    }
+
+    /* Stat Pills */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .stat-box {
+      background: #1f2b21;
+      border-radius: 8px;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 0.7rem;
+      border: 1px solid #2e4031;
+    }
+    .stat-val {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .c-swim { color: #f6e05e; }
+    .c-fly { color: #c084fc; }
+    .c-run { color: #4ade80; }
+    .c-power { color: #f87171; }
+
+    /* Garden Area */
+    #garden {
+      position: relative;
+      flex: 1;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.12) 0%, transparent 35%),
+        linear-gradient(180deg, #52b788 0%, #40916c 55%, #2d6a4f 100%);
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    /* Simple pond decoration */
+    .pond {
+      position: absolute;
+      right: -25px;
+      top: 14%;
+      width: 135px;
+      height: 95px;
+      background: radial-gradient(circle at 35% 35%, #72efdd, #0096c7);
+      border-radius: 55% 45% 40% 60%;
+      opacity: 0.85;
+      border: 4px solid #3a7d5c;
+    }
+
+    .status-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 22, 16, 0.72);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      z-index: 20;
+    }
+    .status-toast.show { opacity: 1; }
+
+    /* Needs Strip */
+    .needs-strip {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .need-item {
+      flex: 1;
+      background: rgba(15, 22, 16, 0.65);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+    }
+    .need-bar {
+      height: 5px;
+      background: #2f3e31;
+      border-radius: 999px;
+      margin-top: 3px;
+      overflow: hidden;
+    }
+    .need-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fill-hunger { background: #fbbf24; }
+    .fill-happy { background: #f472b6; }
+
+    /* The Chao Creature */
+    #chao {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      z-index: 10;
+      transition: filter 0.3s;
+    }
+
+    .chao-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #9ef0ff;
+      border-radius: 50% 50% 45% 45%;
+      border: 3px solid #1b3b4b;
+      box-shadow: 0 10px 0 rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bob 1.1s ease-in-out infinite;
+    }
+
+    .chao-hero .chao-body {
+      background: #f0f9ff;
+      border-color: #0284c7;
+      box-shadow: 0 0 14px rgba(144, 224, 255, 0.8), 0 10px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .chao-dark .chao-body {
+      background: #3d2c4a;
+      border-color: #160c1f;
+      box-shadow: 0 0 12px rgba(255, 77, 141, 0.5), 0 10px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .chao-ball {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffd166;
+      border: 2px solid #8a6d1b;
+    }
+    .chao-hero .chao-ball {
+      width: 26px;
+      height: 8px;
+      border-radius: 50%;
+      background: transparent;
+      border: 3px solid #7dd3fc;
+      top: -18px;
+    }
+    .chao-dark .chao-ball {
+      width: 0;
+      height: 0;
+      background: transparent;
+      border: none;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 14px solid #ff4d8d;
+      top: -16px;
+    }
+
+    .eyes {
+      display: flex;
+      gap: 14px;
+      margin-top: 2px;
+    }
+    .eye {
+      width: 9px;
+      height: 13px;
+      background: #14213d;
+      border-radius: 50%;
+      position: relative;
+    }
+    .eye::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .chao-dark .eye {
+      background: #ff4d8d;
+    }
+
+    .bounce {
+      animation: hop 0.35s ease !important;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-5px) scale(0.97, 1.03); }
+    }
+    @keyframes hop {
+      0% { transform: translateY(0) scale(1, 1); }
+      40% { transform: translateY(-20px) scale(0.9, 1.12); }
+      100% { transform: translateY(0) scale(1.06, 0.94); }
+    }
+
+    /* Dropped Fruit */
+    .food-item {
+      position: absolute;
+      font-size: 1.7rem;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      filter: drop-shadow(0 4px 2px rgba(0,0,0,0.25));
+      transition: transform 0.2s;
+    }
+
+    /* Floating Feedback */
+    .floater {
+      position: absolute;
+      font-size: 0.95rem;
+      font-weight: 700;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: floatUp 0.9s ease-out forwards;
+      z-index: 25;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -130%) scale(1.15); }
+    }
+
+    /* Controls Dock */
+    footer {
+      background: #141c15;
+      border-top: 1px solid #2b3c2d;
+      padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    button {
+      border: 1px solid #314534;
+      background: #1f2d21;
+      color: #f4f7f4;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.95);
+      background: #2b3f2e;
+    }
+    .btn-sub {
+      font-size: 0.65rem;
+      opacity: 0.75;
+      font-weight: 400;
+    }
+    .btn-hero { border-color: #2563eb; background: #162a3d; }
+    .btn-dark { border-color: #be185d; background: #361626; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-row">
+      <div class="title-group">
+        <h1>🌿 Mini Chao Garden</h1>
+      </div>
+      <span id="alignBadge" class="align-badge align-neutral">Neutral</span>
+    </div>
+
+    <div class="align-bar-wrap">
+      <span>Dark</span>
+      <div class="align-track">
+        <div id="alignMarker" class="align-marker" style="left: 50%;"></div>
+      </div>
+      <span>Hero</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">Swim<span id="sSwim" class="stat-val c-swim">1</span></div>
+      <div class="stat-box">Fly<span id="sFly" class="stat-val c-fly">1</span></div>
+      <div class="stat-box">Run<span id="sRun" class="stat-val c-run">1</span></div>
+      <div class="stat-box">Power<span id="sPower" class="stat-val c-power">1</span></div>
+    </div>
+  </header>
+
+  <main id="garden">
+    <div class="pond"></div>
+    <div id="toast" class="status-toast">Tap your Chao to pet it!</div>
+
+    <div id="chao">
+      <div class="chao-body">
+        <div class="chao-ball"></div>
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="needs-strip">
+      <div class="need-item">
+        Hunger <span id="hungerTxt">80%</span>
+        <div class="need-bar"><div id="hungerBar" class="need-fill fill-hunger" style="width: 80%;"></div></div>
+      </div>
+      <div class="need-item">
+        Happy <span id="happyTxt">75%</span>
+        <div class="need-bar"><div id="happyBar" class="need-fill fill-happy" style="width: 75%;"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="btn-row">
+      <button onclick="dropFood('swim', '🍋', 'Swim +1')">🍋 Swim<span class="btn-sub">Fruit</span></button>
+      <button onclick="dropFood('fly', '🍇', 'Fly +1')">🍇 Fly<span class="btn-sub">Fruit</span></button>
+      <button onclick="dropFood('run', '🍏', 'Run +1')">🍏 Run<span class="btn-sub">Fruit</span></button>
+      <button onclick="dropFood('power', '🍎', 'Power +1')">🍎 Power<span class="btn-sub">Fruit</span></button>
+      <button class="btn-hero" onclick="dropFood('hero', '😇', 'Hero +12')">😇 Hero<span class="btn-sub">Fruit</span></button>
+      <button class="btn-dark" onclick="dropFood('dark', '😈', 'Dark +12')">😈 Dark<span class="btn-sub">Fruit</span></button>
+    </div>
+  </footer>
+
+  <script>
+    const SAVE_KEY = "mini_chao_garden_v1";
+
+    const defaultState = {
+      swim: 1,
+      fly: 1,
+      run: 1,
+      power: 1,
+      alignment: 0, // -100 Dark to +100 Hero
+      hunger: 80,
+      happiness: 75,
+      x: 50, // percentage
+      y: 50
+    };
+
+    let state = { ...defaultState };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (saved) state = { ...defaultState, ...saved };
+    } catch (e) {}
+
+    const garden = document.getElementById("garden");
+    const chaoEl = document.getElementById("chao");
+    const toast = document.getElementById("toast");
+
+    let target = { x: state.x, y: state.y };
+    let activeFood = null; // { el, type, x, y, label }
+    let wanderTimer = 0;
+
+    function save() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function spawnFloater(xPct, yPct, text, color = "#fff") {
+      const f = document.createElement("div");
+      f.className = "floater";
+      f.textContent = text;
+      f.style.left = xPct + "%";
+      f.style.top = yPct + "%";
+      f.style.color = color;
+      garden.appendChild(f);
+      setTimeout(() => f.remove(), 900);
+    }
+
+    function updateUI() {
+      document.getElementById("sSwim").textContent = state.swim;
+      document.getElementById("sFly").textContent = state.fly;
+      document.getElementById("sRun").textContent = state.run;
+      document.getElementById("sPower").textContent = state.power;
+
+      state.hunger = Math.max(0, Math.min(100, Math.round(state.hunger)));
+      state.happiness = Math.max(0, Math.min(100, Math.round(state.happiness)));
+      state.alignment = Math.max(-100, Math.min(100, state.alignment));
+
+      document.getElementById("hungerTxt").textContent = state.hunger + "%";
+      document.getElementById("hungerBar").style.width = state.hunger + "%";
+      document.getElementById("happyTxt").textContent = state.happiness + "%";
+      document.getElementById("happyBar").style.width = state.happiness + "%";
+
+      const markerPct = (state.alignment + 100) / 2;
+      document.getElementById("alignMarker").style.left = markerPct + "%";
+
+      const badge = document.getElementById("alignBadge");
+      chaoEl.classList.remove("chao-hero", "chao-dark");
+      badge.classList.remove("align-neutral", "align-hero", "align-dark");
+
+      if (state.alignment >= 30) {
+        badge.textContent = "Hero";
+        badge.classList.add("align-hero");
+        chaoEl.classList.add("chao-hero");
+      } else if (state.alignment <= -30) {
+        badge.textContent = "Dark";
+        badge.classList.add("align-dark");
+        chaoEl.classList.add("chao-dark");
+      } else {
+        badge.textContent = "Neutral";
+        badge.classList.add("align-neutral");
+      }
+
+      chaoEl.style.left = state.x + "%";
+      chaoEl.style.top = state.y + "%";
+    }
+
+    // Petting interaction
+    chaoEl.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      state.happiness += 6;
+      state.alignment += 2;
+      chaoEl.classList.remove("bounce");
+      void chaoEl.offsetWidth;
+      chaoEl.classList.add("bounce");
+      spawnFloater(state.x, state.y - 10, "❤️ +Happy", "#ff99c8");
+      updateUI();
+      save();
+    });
+
+    // Drop food for Chao to chase
+    window.dropFood = function(type, emoji, label) {
+      if (activeFood && activeFood.el) activeFood.el.remove();
+
+      const fx = 18 + Math.random() * 64;
+      const fy = 22 + Math.random() * 52;
+
+      const el = document.createElement("div");
+      el.className = "food-item";
+      el.textContent = emoji;
+      el.style.left = fx + "%";
+      el.style.top = fy + "%";
+      garden.appendChild(el);
+
+      activeFood = { el, type, x: fx, y: fy, label };
+      target = { x: fx, y: fy };
+      showToast("Chao spotted a treat!");
+    };
+
+    function eatFood() {
+      const f = activeFood;
+      activeFood = null;
+      f.el.remove();
+
+      state.hunger += 18;
+      state.happiness += 8;
+
+      if (f.type === "swim") state.swim += 1;
+      if (f.type === "fly") state.fly += 1;
+      if (f.type === "run") state.run += 1;
+      if (f.type === "power") state.power += 1;
+      if (f.type === "hero") state.alignment += 12;
+      if (f.type === "dark") state.alignment -= 12;
+
+      chaoEl.classList.remove("bounce");
+      void chaoEl.offsetWidth;
+      chaoEl.classList.add("bounce");
+
+      const color = f.type === "hero" ? "#7dd3fc" : f.type === "dark" ? "#ff4d8d" : "#fef08a";
+      spawnFloater(state.x, state.y - 12, f.label, color);
+      updateUI();
+      save();
+    }
+
+    // Main Movement Loop
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      // Pick random wander point if no food
+      if (!activeFood) {
+        wanderTimer -= dt;
+        if (wanderTimer <= 0) {
+          target.x = 15 + Math.random() * 70;
+          target.y = 22 + Math.random() * 54;
+          wanderTimer = 2.5 + Math.random() * 3;
+        }
+      }
+
+      const dx = target.x - state.x;
+      const dy = target.y - state.y;
+      const dist = Math.hypot(dx, dy);
+      const speed = activeFood ? 28 : 10; // runs faster toward food
+
+      if (dist > 1.2) {
+        state.x += (dx / dist) * speed * dt;
+        state.y += (dy / dist) * speed * dt;
+        chaoEl.style.left = state.x + "%";
+        chaoEl.style.top = state.y + "%";
+      } else if (activeFood) {
+        eatFood();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    // Gradual hunger/happiness decay every 10 seconds
+    setInterval(() => {
+      state.hunger -= 1;
+      state.happiness -= 0.5;
+      updateUI();
+      save();
+    }, 10000);
+
+    updateUI();
+    showToast("Tap your Chao to pet it, or drop a fruit!");
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
