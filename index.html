@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Dino Island</title>
+  <title>Dino Daycare</title>
   <style>
     * {
       box-sizing: border-box;
@@ -110,13 +110,19 @@
     .align-hero { background: #0284c7; color: #e0f2fe; }
     .align-dark { background: #701a45; color: #fbcfe8; }
 
-    /* Dino Switcher Bar */
+    /* Dino Switcher Bar + Rename Button */
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
     .dino-tabs {
+      flex: 1;
       display: flex;
       gap: 5px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
     .dino-tabs::-webkit-scrollbar { display: none; }
@@ -136,6 +142,18 @@
       color: #14362e;
       border-color: #facc15;
     }
+    .rename-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fef3c7;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rename-btn:active { transform: scale(0.94); }
 
     /* Alignment Bar */
     .align-bar-wrap {
@@ -191,7 +209,7 @@
     .c-run { color: #4ade80; }
     .c-power { color: #fca5a5; }
 
-    /* Prehistoric Island Area */
+    /* Prehistoric Daycare Yard */
     #garden {
       position: relative;
       flex: 1;
@@ -392,12 +410,8 @@
       border-right: 8px solid transparent;
       border-bottom: 14px solid #f59e0b;
     }
-    .dino-hero .dino-crest {
-      border-bottom-color: #7dd3fc;
-    }
-    .dino-dark .dino-crest {
-      border-bottom-color: #ff4d8d;
-    }
+    .dino-hero .dino-crest { border-bottom-color: #7dd3fc; }
+    .dino-dark .dino-crest { border-bottom-color: #ff4d8d; }
 
     /* Egg / Evolution shell state */
     .cocoon .dino-body {
@@ -458,8 +472,8 @@
       100% { opacity: 0; transform: translate(-50%, -135%) scale(1.15); }
     }
 
-    /* Race Mini-Game Modal */
-    #raceModal {
+    /* Modals */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(8, 28, 22, 0.88);
@@ -469,8 +483,8 @@
       z-index: 100;
       padding: 16px;
     }
-    #raceModal.open { display: flex; }
-    .race-card {
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
       width: 100%;
       max-width: 360px;
       background: #143d33;
@@ -480,8 +494,38 @@
       color: #f8fafc;
       box-shadow: 0 12px 30px rgba(0,0,0,0.5);
     }
-    .race-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: #fef3c7; }
-    .race-sub { margin: 0 0 12px; font-size: 0.72rem; color: #bbf7d0; }
+    .modal-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: #fef3c7; }
+    .modal-sub { margin: 0 0 12px; font-size: 0.72rem; color: #bbf7d0; }
+
+    .name-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #266b59;
+      background: #0d2620;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .name-input:focus { border-color: #fde047; }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .modal-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: #22c55e; color: #052e16; }
+    .btn-secondary { background: rgba(255,255,255,0.14); color: #f8fafc; }
+    .modal-btn:disabled { opacity: 0.5; }
+
     .lane {
       position: relative;
       height: 36px;
@@ -502,11 +546,6 @@
     #raceResult {
       min-height: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; color: #fde047; margin: 8px 0 10px;
     }
-    .race-close {
-      width: 100%; padding: 10px; border-radius: 10px; border: none;
-      background: #22c55e; color: #052e16; font-weight: 800; font-size: 0.85rem; cursor: pointer;
-    }
-    .race-close:disabled { opacity: 0.5; }
 
     /* Controls Dock */
     footer {
@@ -545,7 +584,7 @@
   <header>
     <div class="top-row">
       <div class="title-group">
-        <h1>🦕 Dino Island</h1>
+        <h1>🦕 Dino Daycare</h1>
         <button class="action-pill-btn race-btn" onclick="startRace()">🏁 Race</button>
         <button class="action-pill-btn egg-btn" onclick="buyEgg()">🥚 Egg (60)</button>
       </div>
@@ -556,7 +595,10 @@
       </div>
     </div>
 
-    <div class="dino-tabs" id="dinoTabs"></div>
+    <div class="tabs-row">
+      <div class="dino-tabs" id="dinoTabs"></div>
+      <button class="rename-btn" onclick="openNameModal('rename')">✏️ Rename</button>
+    </div>
 
     <div class="align-bar-wrap">
       <span>Dark</span>
@@ -583,7 +625,7 @@
     <div class="decor" style="top: 72%; left: 16%;">🌿</div>
     <div class="decor" style="top: 66%; right: 18%;">🌋</div>
 
-    <div id="toast" class="status-toast">Tap your Dino or Bones to grow!</div>
+    <div id="toast" class="status-toast">Welcome to Dino Daycare!</div>
 
     <div id="dino">
       <div class="dino-body" id="dinoBody">
@@ -619,23 +661,36 @@
     </div>
   </footer>
 
+  <!-- Custom Name Modal (Used for Hatching & Renaming) -->
+  <div id="nameModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2 id="nameModalTitle">Name your Dino</h2>
+      <p class="modal-sub" id="nameModalSub">You can change it anytime from the top bar.</p>
+      <input type="text" id="dinoNameInput" class="name-input" maxlength="16" placeholder="Enter a Dino name..." />
+      <div class="modal-actions">
+        <button class="modal-btn btn-secondary" id="nameCancelBtn" onclick="closeNameModal()">Cancel</button>
+        <button class="modal-btn btn-primary" onclick="confirmName()">Save Name</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Race Mini-Game Modal -->
-  <div id="raceModal">
-    <div class="race-card">
+  <div id="raceModal" class="modal-backdrop">
+    <div class="modal-card">
       <h2>🏁 Dino Dash</h2>
-      <p class="race-sub" id="raceSub">Stats &amp; evolved form boost your Dino's speed!</p>
+      <p class="modal-sub">Stats &amp; evolved form boost your Dino's speed!</p>
 
       <div class="lane"><span class="lane-label" id="racePlayerName">You</span><div class="runner" id="rPlayer">🦕</div><div class="finish-line"></div></div>
       <div class="lane"><span class="lane-label">Rival 1</span><div class="runner" id="rBot1">🐢</div><div class="finish-line"></div></div>
       <div class="lane"><span class="lane-label">Rival 2</span><div class="runner" id="rBot2">🦀</div><div class="finish-line"></div></div>
 
       <div id="raceResult">Racing...</div>
-      <button class="race-close" id="raceCloseBtn" onclick="closeRace()" disabled>Back to Island</button>
+      <button class="modal-btn btn-primary" id="raceCloseBtn" onclick="closeRace()" disabled>Back to Daycare</button>
     </div>
   </div>
 
   <script>
-    const SAVE_KEY = "dino_island_v1";
+    const SAVE_KEY = "dino_daycare_v1";
     const EVO_LEVEL = 25;
     const EGG_COST = 60;
     const DINO_COLORS = ["#4ade80", "#38bdf8", "#fb923c", "#c084fc", "#facc15", "#f472b6"];
@@ -685,6 +740,7 @@
     let wanderTimer = 0;
     let isBusy = false;
     let raceTimer = null;
+    let nameMode = "rename"; // 'rename' | 'hatch'
 
     function save() {
       try {
@@ -786,6 +842,55 @@
       renderTabs();
     }
 
+    // Name & Rename Modal
+    window.openNameModal = function(mode) {
+      if (isBusy && mode === "rename") return;
+      nameMode = mode;
+      const modal = document.getElementById("nameModal");
+      const title = document.getElementById("nameModalTitle");
+      const sub = document.getElementById("nameModalSub");
+      const input = document.getElementById("dinoNameInput");
+      const cancelBtn = document.getElementById("nameCancelBtn");
+
+      if (mode === "hatch") {
+        const nextNum = data.dinos.length + 1;
+        title.textContent = "🥚 Name Your New Dino!";
+        sub.textContent = "You can rename them anytime in Dino Daycare.";
+        input.value = "Dino #" + nextNum;
+        cancelBtn.style.display = "none";
+      } else {
+        title.textContent = "✏️ Rename " + activeDino().name;
+        sub.textContent = "Enter a new name (up to 16 characters).";
+        input.value = activeDino().name;
+        cancelBtn.style.display = "block";
+      }
+
+      modal.classList.add("open");
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 80);
+    };
+
+    window.closeNameModal = function() {
+      document.getElementById("nameModal").classList.remove("open");
+    };
+
+    window.confirmName = function() {
+      const raw = document.getElementById("dinoNameInput").value.trim();
+      const chosen = raw || (nameMode === "hatch" ? ("Dino #" + (data.dinos.length + 1)) : activeDino().name);
+      closeNameModal();
+
+      if (nameMode === "hatch") {
+        finishHatching(chosen);
+      } else {
+        activeDino().name = chosen;
+        updateUI();
+        save();
+        showToast("Renamed to " + chosen + "!");
+      }
+    };
+
     function checkEvolution(statType) {
       const d = activeDino();
       if (d.evolution || isBusy || d[statType] < EVO_LEVEL) return;
@@ -813,11 +918,13 @@
         showToast("Need " + EGG_COST + " Bones to buy a Dino Egg!");
         return;
       }
+      openNameModal("hatch");
+    };
+
+    function finishHatching(dinoName) {
       data.bones -= EGG_COST;
       const newNum = data.dinos.length + 1;
       const color = DINO_COLORS[(newNum - 1) % DINO_COLORS.length];
-      const names = ["Rexy", "Spike", "Chomper", "Raptor", "Dino #" + newNum];
-      const dinoName = names[newNum - 1] || ("Dino #" + newNum);
 
       data.dinos.push(makeDino(dinoName, color));
       data.activeIndex = data.dinos.length - 1;
@@ -829,17 +936,17 @@
       isBusy = true;
       dinoEl.classList.add("cocoon");
       updateUI();
-      showToast("Hatching a new Dino Egg...!");
+      showToast("Hatching " + dinoName + "'s Egg...!");
 
       setTimeout(() => {
         dinoEl.classList.remove("cocoon");
         isBusy = false;
         spawnFloater(50, 50, "🐣 Welcome " + dinoName + "!", "#fde047");
-        showToast(dinoName + " hatched on Dino Island!");
+        showToast(dinoName + " hatched at Dino Daycare!");
         updateUI();
         save();
       }, 2200);
-    };
+    }
 
     dinoEl.addEventListener("pointerdown", (e) => {
       e.stopPropagation();
@@ -952,8 +1059,8 @@
       btn.disabled = true;
       res.textContent = "Racing...";
 
-      const iconMap = { swim: "🐊", fly: "pterodactyl", run: "🦖", power: "🔥" };
-      rP.textContent = d.evolution === "fly" ? "🦅" : (d.evolution ? iconMap[d.evolution] : "🦕");
+      const iconMap = { swim: "🐊", fly: "🦅", run: "🦖", power: "🔥" };
+      rP.textContent = d.evolution ? iconMap[d.evolution] : "🦕";
 
       let pPos = 0, b1Pos = 0, b2Pos = 0;
       rP.style.left = "6px";
@@ -1047,7 +1154,7 @@
     }, 10000);
 
     updateUI();
-    showToast("Welcome to Dino Island! Collect Bones & hatch Eggs!");
+    showToast("Welcome to Dino Daycare!");
     requestAnimationFrame(loop);
   </script>
 </body>
