@@ -27,7 +27,7 @@
 
     /* Top Header & Stats */
     header {
-      padding: 10px 14px 8px;
+      padding: 10px 12px 8px;
       background: linear-gradient(180deg, #0d2620 0%, #143d33 100%);
       border-bottom: 2px solid #266b59;
       flex-shrink: 0;
@@ -45,12 +45,13 @@
     .title-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .title-group h1 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: 0.3px;
       color: #fef3c7;
     }
@@ -59,14 +60,16 @@
       color: #fff;
       border: 1px solid rgba(255,255,255,0.4);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 0.7rem;
+      padding: 3px 8px;
+      font-size: 0.68rem;
       font-weight: 800;
       cursor: pointer;
     }
     .action-pill-btn:active { transform: scale(0.94); }
+    .mission-btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #93c5fd; }
     .race-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: #fde68a; }
     .egg-btn { background: linear-gradient(135deg, #10b981, #047857); border-color: #a7f3d0; }
+    .settings-btn { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); }
 
     .badges-right {
       display: flex;
@@ -83,16 +86,16 @@
       background: rgba(254, 243, 199, 0.16);
       border: 1px solid #fde68a;
       color: #fef3c7;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
     .evo-pill {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -100,14 +103,14 @@
     }
 
     .align-badge {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       text-transform: uppercase;
     }
     .align-neutral { background: #1e6059; color: #ccfbf1; }
-    .align-hero { background: #0284c7; color: #e0f2fe; }
+    .align-light { background: #0284c7; color: #e0f2fe; }
     .align-dark { background: #701a45; color: #fbcfe8; }
 
     /* Dino Switcher Bar + Rename Button */
@@ -115,7 +118,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .dino-tabs {
       flex: 1;
@@ -132,8 +135,8 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #cbd5e1;
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.7rem;
+      padding: 3px 9px;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -149,7 +152,7 @@
       color: #fef3c7;
       border-radius: 999px;
       padding: 3px 8px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -160,20 +163,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: #a7f3d0;
       margin-bottom: 6px;
     }
     .align-track {
       position: relative;
       flex: 1;
-      height: 8px;
+      height: 7px;
       border-radius: 999px;
       background: linear-gradient(90deg, #ff4d8d 0%, #34d399 50%, #38bdf8 100%);
     }
     .align-marker {
       position: absolute;
-      top: -3px;
+      top: -3.5px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -183,31 +186,44 @@
       transition: left 0.25s ease;
     }
 
-    /* Stat Pills */
+    /* Stat Pills (5 Columns with 5 Notches per Level) */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
     .stat-box {
-      background: rgba(13, 38, 32, 0.8);
+      background: rgba(13, 38, 32, 0.85);
       border-radius: 8px;
-      padding: 4px 6px;
+      padding: 4px 3px;
       text-align: center;
-      font-size: 0.68rem;
+      font-size: 0.61rem;
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #cbd5e1;
     }
-    .stat-val {
+    .stat-lv {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      margin-top: 1px;
+      margin: 1px 0 3px;
     }
+    .notches {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+    }
+    .notch {
+      width: 7px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .notch.filled { background: currentColor; }
     .c-swim { color: #fde047; }
     .c-fly { color: #d8b4fe; }
     .c-run { color: #4ade80; }
     .c-power { color: #fca5a5; }
+    .c-stamina { color: #7dd3fc; }
 
     /* Prehistoric Daycare Yard */
     #garden {
@@ -250,15 +266,15 @@
 
     .palm {
       position: absolute;
-      font-size: 3rem;
+      font-size: 2.8rem;
       line-height: 1;
       pointer-events: none;
       filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.18));
       z-index: 4;
       transform-origin: bottom center;
     }
-    .palm-left { top: 34%; left: -4px; animation: sway 5s ease-in-out infinite; }
-    .palm-right { top: 38%; right: -2px; font-size: 2.5rem; transform: scaleX(-1); animation: swayRight 6s ease-in-out infinite; }
+    .palm-left { top: 33%; left: -4px; animation: sway 5s ease-in-out infinite; }
+    .palm-right { top: 37%; right: -2px; font-size: 2.4rem; transform: scaleX(-1); animation: swayRight 6s ease-in-out infinite; }
     @keyframes sway {
       0%, 100% { transform: rotate(-3deg); }
       50% { transform: rotate(4deg); }
@@ -268,11 +284,26 @@
       50% { transform: scaleX(-1) rotate(4deg); }
     }
 
+    /* Nesting Grounds visual patch */
+    .nest-patch {
+      position: absolute;
+      bottom: 52px;
+      left: 12px;
+      background: rgba(13, 38, 32, 0.62);
+      border: 1px dashed rgba(254, 243, 199, 0.55);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.66rem;
+      color: #fef3c7;
+      z-index: 6;
+      pointer-events: none;
+    }
+
     .decor {
       position: absolute;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       pointer-events: none;
-      opacity: 0.92;
+      opacity: 0.9;
       z-index: 3;
     }
 
@@ -281,11 +312,11 @@
       top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(13, 38, 32, 0.88);
+      background: rgba(13, 38, 32, 0.9);
       color: #fff;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       pointer-events: none;
       opacity: 0;
@@ -295,28 +326,61 @@
     }
     .status-toast.show { opacity: 1; }
 
-    /* Needs Strip */
+    /* Mission Status Overlay */
+    #missionBanner {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(13, 38, 32, 0.94);
+      border: 2px solid #60a5fa;
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      z-index: 20;
+      display: none;
+      min-width: 225px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    #missionBanner.show { display: block; }
+    #missionBanner h3 { margin: 0 0 4px; font-size: 0.94rem; color: #fef3c7; }
+    #missionTimerText { font-size: 1.05rem; font-weight: 800; color: #93c5fd; margin: 4px 0 8px; }
+    .mission-progress {
+      height: 7px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mission-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #4ade80);
+      transition: width 0.2s linear;
+    }
+
+    /* Needs Strip (Hidden numeric values, gauges only) */
     .needs-strip {
       position: absolute;
       bottom: 8px;
       left: 10px;
       right: 10px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
       z-index: 15;
     }
     .need-item {
       flex: 1;
-      background: rgba(13, 38, 32, 0.78);
+      background: rgba(13, 38, 32, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.68rem;
+      padding: 4px 7px;
+      font-size: 0.65rem;
+      font-weight: 700;
       color: #f8fafc;
     }
     .need-bar {
-      height: 5px;
+      height: 6px;
       background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       margin-top: 3px;
@@ -327,18 +391,20 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-    .fill-hunger { background: #fbbf24; }
+    .fill-food { background: #fbbf24; }
+    .fill-water { background: #38bdf8; }
     .fill-happy { background: #f472b6; }
 
     /* The Dino Creature */
     #dino {
       position: absolute;
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       transform: translate(-50%, -50%);
       cursor: pointer;
       z-index: 10;
     }
+    #dino.away { opacity: 0; pointer-events: none; }
 
     .dino-body {
       position: relative;
@@ -355,7 +421,7 @@
       transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
 
-    .dino-hero .dino-body {
+    .dino-light .dino-body {
       border-color: #0284c7;
       box-shadow: 0 0 16px rgba(144, 224, 255, 0.9), 0 10px 0 rgba(0, 0, 0, 0.18);
     }
@@ -398,7 +464,6 @@
     .evo-power .evo-accessory::before { left: 2px; transform: rotate(-28deg); }
     .evo-power .evo-accessory::after { right: 2px; transform: rotate(28deg); }
 
-    /* Dino Crest / Spikes on top */
     .dino-crest {
       position: absolute;
       top: -11px;
@@ -410,10 +475,9 @@
       border-right: 8px solid transparent;
       border-bottom: 14px solid #f59e0b;
     }
-    .dino-hero .dino-crest { border-bottom-color: #7dd3fc; }
+    .dino-light .dino-crest { border-bottom-color: #7dd3fc; }
     .dino-dark .dino-crest { border-bottom-color: #ff4d8d; }
 
-    /* Egg / Evolution shell state */
     .cocoon .dino-body {
       background: radial-gradient(circle at 35% 30%, #ffffff, #fef08a 55%, #f59e0b 100%) !important;
       border-color: #ffffff !important;
@@ -447,23 +511,8 @@
       z-index: 8; filter: drop-shadow(0 4px 2px rgba(0,0,0,0.22));
     }
 
-    /* Collectible Bone Pickup */
-    .bone-pickup {
-      position: absolute;
-      font-size: 1.55rem;
-      transform: translate(-50%, -50%);
-      cursor: pointer;
-      z-index: 12;
-      filter: drop-shadow(0 0 8px rgba(254, 243, 199, 0.9));
-      animation: boneBounce 1.4s ease-in-out infinite;
-    }
-    @keyframes boneBounce {
-      0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); }
-      50% { transform: translate(-50%, -62%) scale(1.14) rotate(8deg); }
-    }
-
     .floater {
-      position: absolute; font-size: 0.9rem; font-weight: 800; pointer-events: none;
+      position: absolute; font-size: 0.85rem; font-weight: 800; pointer-events: none;
       transform: translate(-50%, -50%); animation: floatUp 0.95s ease-out forwards;
       z-index: 25; text-shadow: 0 2px 4px rgba(0,0,0,0.55); white-space: nowrap;
     }
@@ -487,6 +536,8 @@
     .modal-card {
       width: 100%;
       max-width: 360px;
+      max-height: 88dvh;
+      overflow-y: auto;
       background: #143d33;
       border: 2px solid #4ade80;
       border-radius: 16px;
@@ -495,7 +546,7 @@
       box-shadow: 0 12px 30px rgba(0,0,0,0.5);
     }
     .modal-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: #fef3c7; }
-    .modal-sub { margin: 0 0 12px; font-size: 0.72rem; color: #bbf7d0; }
+    .modal-sub { margin: 0 0 10px; font-size: 0.72rem; color: #bbf7d0; }
 
     .name-input {
       width: 100%;
@@ -509,22 +560,48 @@
       outline: none;
     }
     .name-input:focus { border-color: #fde047; }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .modal-actions { display: flex; gap: 8px; }
     .modal-btn {
       flex: 1;
       padding: 10px;
       border-radius: 10px;
       border: none;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
     .btn-primary { background: #22c55e; color: #052e16; }
     .btn-secondary { background: rgba(255,255,255,0.14); color: #f8fafc; }
+    .btn-danger { background: #be123c; color: #fff; }
     .modal-btn:disabled { opacity: 0.5; }
+
+    /* Mission Location Cards */
+    .loc-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #2f7d69;
+      background: rgba(13, 38, 32, 0.85);
+      color: #f8fafc;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .loc-btn:active { transform: scale(0.98); background: #1c5446; }
+    .loc-title { font-size: 0.88rem; font-weight: 800; color: #fef3c7; display: block; }
+    .loc-desc { font-size: 0.68rem; color: #a7f3d0; display: block; margin-top: 2px; }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(13, 38, 32, 0.7);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
 
     .lane {
       position: relative;
@@ -547,36 +624,56 @@
       min-height: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; color: #fde047; margin: 8px 0 10px;
     }
 
+    .reward-list {
+      background: rgba(13, 38, 32, 0.72);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
     /* Controls Dock */
     footer {
       background: #0d2620;
       border-top: 2px solid #266b59;
-      padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
       flex-shrink: 0;
+    }
+    .dock-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin: 0 0 4px 2px;
     }
     .btn-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
     }
+    .btn-row:last-child { margin-bottom: 0; }
     button.shop-btn {
       border: 1px solid #266b59;
       background: #143d33;
       color: #f8fafc;
-      border-radius: 10px;
-      padding: 8px 6px;
-      font-size: 0.78rem;
+      border-radius: 9px;
+      padding: 6px 3px;
+      font-size: 0.66rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       cursor: pointer;
     }
     button.shop-btn:active { transform: scale(0.95); background: #1c5446; }
-    .btn-sub { font-size: 0.65rem; color: #fef3c7; font-weight: 600; }
-    .btn-hero { border-color: #38bdf8; background: #0c4a6e; }
+    .btn-sub { font-size: 0.6rem; color: #fef3c7; font-weight: 600; }
+    .btn-sub.has-stock { color: #86efac; }
+    .btn-light { border-color: #38bdf8; background: #0c4a6e; }
     .btn-dark { border-color: #f472b6; background: #500724; }
+    .btn-care { border-color: #facc15; background: #3f3112; }
   </style>
 </head>
 <body>
@@ -585,12 +682,14 @@
     <div class="top-row">
       <div class="title-group">
         <h1>🦕 Dino Daycare</h1>
+        <button class="action-pill-btn mission-btn" onclick="openMissionPicker()">🧭 Mission</button>
         <button class="action-pill-btn race-btn" onclick="startRace()">🏁 Race</button>
         <button class="action-pill-btn egg-btn" onclick="buyEgg()">🥚 Egg (60)</button>
+        <button class="action-pill-btn settings-btn" onclick="openSettingsModal()">⚙️</button>
       </div>
       <div class="badges-right">
-        <span class="bones-pill">🦴 <span id="bonesVal">50</span></span>
-        <span id="evoBadge" class="evo-pill">Evo: 1/25</span>
+        <span class="bones-pill">🦴 <span id="bonesVal">30</span></span>
+        <span id="evoBadge" class="evo-pill">Evo: 0/25</span>
         <span id="alignBadge" class="align-badge align-neutral">Neutral</span>
       </div>
     </div>
@@ -605,15 +704,10 @@
       <div class="align-track">
         <div id="alignMarker" class="align-marker" style="left: 50%;"></div>
       </div>
-      <span>Hero</span>
+      <span>Light</span>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">Swim<span id="sSwim" class="stat-val c-swim">1</span></div>
-      <div class="stat-box">Fly<span id="sFly" class="stat-val c-fly">1</span></div>
-      <div class="stat-box">Run<span id="sRun" class="stat-val c-run">1</span></div>
-      <div class="stat-box">Power<span id="sPower" class="stat-val c-power">1</span></div>
-    </div>
+    <div class="stats-grid" id="statsGrid"></div>
   </header>
 
   <main id="garden">
@@ -625,7 +719,15 @@
     <div class="decor" style="top: 72%; left: 16%;">🌿</div>
     <div class="decor" style="top: 66%; right: 18%;">🌋</div>
 
-    <div id="toast" class="status-toast">Welcome to Dino Daycare!</div>
+    <div class="nest-patch" id="nestPatch">🪹 Nest: 0☀️ / 0🌙</div>
+
+    <div id="toast" class="status-toast">Send your Dino on a Mission!</div>
+
+    <div id="missionBanner">
+      <h3 id="missionTitle">On a Mission...</h3>
+      <div id="missionTimerText">30s</div>
+      <div class="mission-progress"><div class="mission-progress-fill" id="missionProgressFill"></div></div>
+    </div>
 
     <div id="dino">
       <div class="dino-body" id="dinoBody">
@@ -640,28 +742,91 @@
 
     <div class="needs-strip">
       <div class="need-item">
-        Hunger <span id="hungerTxt">80%</span>
-        <div class="need-bar"><div id="hungerBar" class="need-fill fill-hunger" style="width: 80%;"></div></div>
+        🍖 Food
+        <div class="need-bar"><div id="foodBar" class="need-fill fill-food" style="width: 75%;"></div></div>
       </div>
       <div class="need-item">
-        Happy <span id="happyTxt">75%</span>
+        💧 Water
+        <div class="need-bar"><div id="waterBar" class="need-fill fill-water" style="width: 75%;"></div></div>
+      </div>
+      <div class="need-item">
+        ❤️ Happy
         <div class="need-bar"><div id="happyBar" class="need-fill fill-happy" style="width: 75%;"></div></div>
       </div>
     </div>
   </main>
 
   <footer>
+    <div class="dock-label">Treats (15–50 XP • Max 5 each)</div>
     <div class="btn-row">
-      <button class="shop-btn" onclick="buyFood('swim', '🍋', 'Swim +1', 10)">🍋 Swim<span class="btn-sub">🦴 10</span></button>
-      <button class="shop-btn" onclick="buyFood('fly', '🍇', 'Fly +1', 10)">🍇 Fly<span class="btn-sub">🦴 10</span></button>
-      <button class="shop-btn" onclick="buyFood('run', '🍏', 'Run +1', 10)">🍏 Run<span class="btn-sub">🦴 10</span></button>
-      <button class="shop-btn" onclick="buyFood('power', '🍎', 'Power +1', 10)">🍎 Power<span class="btn-sub">🦴 10</span></button>
-      <button class="shop-btn btn-hero" onclick="buyFood('hero', '😇', 'Hero +12', 15)">😇 Hero<span class="btn-sub">🦴 15</span></button>
-      <button class="shop-btn btn-dark" onclick="buyFood('dark', '😈', 'Dark +12', 15)">😈 Dark<span class="btn-sub">🦴 15</span></button>
+      <button class="shop-btn" onclick="useOrBuyTreat('swim', '🐟', 10)">🐟 Kelp<span class="btn-sub" id="inv-swim">0/5</span></button>
+      <button class="shop-btn" onclick="useOrBuyTreat('fly', '🍃', 10)">🍃 Fern<span class="btn-sub" id="inv-fly">0/5</span></button>
+      <button class="shop-btn" onclick="useOrBuyTreat('run', '🦎', 10)">🦎 Berry<span class="btn-sub" id="inv-run">0/5</span></button>
+      <button class="shop-btn" onclick="useOrBuyTreat('power', '🥩', 10)">🥩 Meat<span class="btn-sub" id="inv-power">0/5</span></button>
+    </div>
+    <div class="dock-label">Care Supplies &amp; Nesting Grounds (Nurture • Rare 5% Drop)</div>
+    <div class="btn-row">
+      <button class="shop-btn btn-care" onclick="useSupply('foodCrate')">📦 Food Crate<span class="btn-sub" id="inv-foodCrate">0/5</span></button>
+      <button class="shop-btn btn-care" onclick="useSupply('waterJug')">🫗 Water Jug<span class="btn-sub" id="inv-waterJug">0/5</span></button>
+      <button class="shop-btn btn-light" onclick="useNestItem('sunbeam')">☀️ Sunbeam<span class="btn-sub" id="inv-sunbeam">0</span></button>
+      <button class="shop-btn btn-dark" onclick="useNestItem('moonbeam')">🌙 Moonbeam<span class="btn-sub" id="inv-moonbeam">0</span></button>
     </div>
   </footer>
 
-  <!-- Custom Name Modal (Used for Hatching & Renaming) -->
+  <!-- Mission Location Picker Modal -->
+  <div id="missionPickModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>🧭 Choose a Mission (30s)</h2>
+      <p class="modal-sub">5 creature encounters! 3+ positive = Success (Bones + Water Jug or Food Crate).</p>
+
+      <button class="loc-btn" style="border-color:#fde047;" onclick="startMission('swim')">
+        <span class="loc-title">🪸 Reef Dive (Swim)</span>
+        <span class="loc-desc">Success: Water Jug • 10% Kelp drop/encounter</span>
+      </button>
+      <button class="loc-btn" style="border-color:#d8b4fe;" onclick="startMission('fly')">
+        <span class="loc-title">🌤️ Skyline Glide (Fly)</span>
+        <span class="loc-desc">Success: Water Jug • 10% Fern drop/encounter</span>
+      </button>
+      <button class="loc-btn" style="border-color:#4ade80;" onclick="startMission('run')">
+        <span class="loc-title">🌲 Plains Dash (Run)</span>
+        <span class="loc-desc">Success: Food Crate • 10% Berry drop/encounter</span>
+      </button>
+      <button class="loc-btn" style="border-color:#fca5a5;" onclick="startMission('power')">
+        <span class="loc-title">🌋 Volcano Trek (Power)</span>
+        <span class="loc-desc">Success: Food Crate • 10% Meat drop/encounter</span>
+      </button>
+
+      <button class="modal-btn btn-secondary" style="width:100%;" onclick="closeMissionPicker()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Mission Reward Modal -->
+  <div id="missionModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2 id="missionModalTitle">🧭 Mission Complete!</h2>
+      <p class="modal-sub" id="missionModalSub"></p>
+      <div class="reward-list" id="missionRewardList"></div>
+      <button class="modal-btn btn-primary" onclick="closeMissionModal()">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>⚙️ Settings</h2>
+      <p class="modal-sub">Customize your Dino Daycare experience.</p>
+
+      <div class="setting-row">
+        <span>🔊 Sound Effects</span>
+        <button class="action-pill-btn egg-btn" id="soundToggleBtn" onclick="toggleSound()">ON</button>
+      </div>
+
+      <button class="modal-btn btn-danger" style="width:100%; margin-bottom:8px;" onclick="resetSaveData()">🗑️ Reset Save Data</button>
+      <button class="modal-btn btn-secondary" style="width:100%;" onclick="closeSettingsModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- Custom Name Modal -->
   <div id="nameModal" class="modal-backdrop">
     <div class="modal-card">
       <h2 id="nameModalTitle">Name your Dino</h2>
@@ -678,7 +843,7 @@
   <div id="raceModal" class="modal-backdrop">
     <div class="modal-card">
       <h2>🏁 Dino Dash</h2>
-      <p class="modal-sub">Stats &amp; evolved form boost your Dino's speed!</p>
+      <p class="modal-sub">Stats &amp; evolved form boost speed! (Just for fun &amp; happiness.)</p>
 
       <div class="lane"><span class="lane-label" id="racePlayerName">You</span><div class="runner" id="rPlayer">🦕</div><div class="finish-line"></div></div>
       <div class="lane"><span class="lane-label">Rival 1</span><div class="runner" id="rBot1">🐢</div><div class="finish-line"></div></div>
@@ -690,31 +855,89 @@
   </div>
 
   <script>
-    const SAVE_KEY = "dino_daycare_v1";
+    const SAVE_KEY = "dino_daycare_v5";
     const EVO_LEVEL = 25;
+    const MAX_LEVEL = 99;
+    const XP_PER_NOTCH = 20;
+    const NOTCHES_PER_LEVEL = 5;
+    const XP_PER_LEVEL = XP_PER_NOTCH * NOTCHES_PER_LEVEL; // 100
+    const MAX_XP = MAX_LEVEL * XP_PER_LEVEL; // 9900
+    const MAX_STACK = 5;
     const EGG_COST = 60;
+    const MISSION_DURATION_MS = 30000;
+    const MIN_READY_NEED = 25;
+
     const DINO_COLORS = ["#4ade80", "#38bdf8", "#fb923c", "#c084fc", "#facc15", "#f472b6"];
+
+    const STAT_META = [
+      { key: "swim", label: "Swim", cls: "c-swim" },
+      { key: "fly", label: "Fly", cls: "c-fly" },
+      { key: "run", label: "Run", cls: "c-run" },
+      { key: "power", label: "Power", cls: "c-power" },
+      { key: "stamina", label: "Stamina", cls: "c-stamina" }
+    ];
+
+    const TREAT_NAMES = {
+      swim: "Lagoon Kelp",
+      fly: "Canopy Fern",
+      run: "Swift Berry",
+      power: "Prime Meat"
+    };
+
+    const MISSIONS = {
+      swim: { label: "Reef Dive", icon: "🪸", stat: "swim", supply: "waterJug", supplyLabel: "Water Jug" },
+      fly: { label: "Skyline Glide", icon: "🌤️", stat: "fly", supply: "waterJug", supplyLabel: "Water Jug" },
+      run: { label: "Plains Dash", icon: "🌲", stat: "run", supply: "foodCrate", supplyLabel: "Food Crate" },
+      power: { label: "Volcano Trek", icon: "🌋", stat: "power", supply: "foodCrate", supplyLabel: "Food Crate" }
+    };
+
+    function getLevel(xp) {
+      return Math.min(MAX_LEVEL, Math.floor((xp || 0) / XP_PER_LEVEL));
+    }
+
+    function getNotches(xp) {
+      const lv = getLevel(xp);
+      if (lv >= MAX_LEVEL) return NOTCHES_PER_LEVEL;
+      return Math.floor(((xp || 0) % XP_PER_LEVEL) / XP_PER_NOTCH);
+    }
+
+    function randInt(min, max) {
+      return min + Math.floor(Math.random() * (max - min + 1));
+    }
 
     function makeDino(name, color) {
       return {
         name,
         color,
-        swim: 1,
-        fly: 1,
-        run: 1,
-        power: 1,
-        alignment: 0,
-        hunger: 80,
+        xp: { swim: 0, fly: 0, run: 0, power: 0, stamina: 0 },
+        alignment: 0, // -100 Dark to +100 Light
+        food: 75,     // hidden 0-100
+        water: 75,    // hidden 0-100
         happiness: 75,
+        nestSun: 0,
+        nestMoon: 0,
         evolution: null,
+        missionEnd: null,
+        missionKey: null,
         x: 50,
         y: 62
       };
     }
 
     const defaultSave = {
-      bones: 50,
+      bones: 30,
       activeIndex: 0,
+      soundEnabled: true,
+      inventory: {
+        swim: 0,
+        fly: 0,
+        run: 0,
+        power: 0,
+        foodCrate: 1,
+        waterJug: 1,
+        sunbeam: 0,
+        moonbeam: 0
+      },
       dinos: [makeDino("Rexy", DINO_COLORS[0])]
     };
 
@@ -722,7 +945,11 @@
     try {
       const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
       if (saved && Array.isArray(saved.dinos) && saved.dinos.length > 0) {
-        data = saved;
+        data = {
+          ...defaultSave,
+          ...saved,
+          inventory: { ...defaultSave.inventory, ...(saved.inventory || {}) }
+        };
       }
     } catch (e) {}
 
@@ -730,17 +957,36 @@
       return data.dinos[data.activeIndex] || data.dinos[0];
     }
 
+    let audioCtx = null;
+    function playBeep(freq = 520, duration = 0.08, type = "sine") {
+      if (!data.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
     const garden = document.getElementById("garden");
     const dinoEl = document.getElementById("dino");
     const dinoBody = document.getElementById("dinoBody");
     const toast = document.getElementById("toast");
+    const missionBanner = document.getElementById("missionBanner");
 
     let target = { x: activeDino().x, y: activeDino().y };
     let activeFood = null;
     let wanderTimer = 0;
     let isBusy = false;
     let raceTimer = null;
-    let nameMode = "rename"; // 'rename' | 'hatch'
+    let nameMode = "rename";
 
     function save() {
       try {
@@ -752,7 +998,7 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
     function spawnFloater(xPct, yPct, text, color = "#fff") {
@@ -766,13 +1012,33 @@
       setTimeout(() => f.remove(), 950);
     }
 
+    function renderStatsGrid() {
+      const d = activeDino();
+      const grid = document.getElementById("statsGrid");
+      grid.innerHTML = "";
+      STAT_META.forEach((s) => {
+        const xp = d.xp[s.key] || 0;
+        const lv = getLevel(xp);
+        const notches = getNotches(xp);
+        let pips = "";
+        for (let i = 0; i < NOTCHES_PER_LEVEL; i++) {
+          pips += `<span class="notch ${i < notches ? "filled" : ""}"></span>`;
+        }
+        const box = document.createElement("div");
+        box.className = "stat-box";
+        box.innerHTML = `${s.label}<span class="stat-lv ${s.cls}">Lv ${lv}</span><div class="notches ${s.cls}">${pips}</div>`;
+        grid.appendChild(box);
+      });
+    }
+
     function renderTabs() {
       const tabs = document.getElementById("dinoTabs");
       tabs.innerHTML = "";
       data.dinos.forEach((d, idx) => {
         const b = document.createElement("button");
         b.className = "dino-tab" + (idx === data.activeIndex ? " active" : "");
-        b.textContent = (d.evolution ? "✨ " : "🦕 ") + d.name;
+        const icon = d.missionEnd ? "🧭 " : (d.evolution ? "✨ " : "🦕 ");
+        b.textContent = icon + d.name;
         b.onclick = () => {
           if (isBusy) return;
           data.activeIndex = idx;
@@ -788,22 +1054,41 @@
       });
     }
 
+    function updateInventoryUI() {
+      ["swim", "fly", "run", "power"].forEach((k) => {
+        const el = document.getElementById("inv-" + k);
+        const count = data.inventory[k] || 0;
+        el.textContent = count > 0 ? `${count}/${MAX_STACK}` : `🦴 10`;
+        el.classList.toggle("has-stock", count > 0);
+      });
+      ["foodCrate", "waterJug"].forEach((k) => {
+        const el = document.getElementById("inv-" + k);
+        const count = data.inventory[k] || 0;
+        el.textContent = `${count}/${MAX_STACK}`;
+        el.classList.toggle("has-stock", count > 0);
+      });
+      ["sunbeam", "moonbeam"].forEach((k) => {
+        const el = document.getElementById("inv-" + k);
+        const count = data.inventory[k] || 0;
+        el.textContent = count > 0 ? `Owned: ${count}` : `🦴 25`;
+        el.classList.toggle("has-stock", count > 0);
+      });
+    }
+
     function updateUI() {
       const d = activeDino();
       document.getElementById("bonesVal").textContent = data.bones;
-      document.getElementById("sSwim").textContent = d.swim;
-      document.getElementById("sFly").textContent = d.fly;
-      document.getElementById("sRun").textContent = d.run;
-      document.getElementById("sPower").textContent = d.power;
 
-      d.hunger = Math.max(0, Math.min(100, Math.round(d.hunger)));
-      d.happiness = Math.max(0, Math.min(100, Math.round(d.happiness)));
+      d.food = Math.max(0, Math.min(100, d.food));
+      d.water = Math.max(0, Math.min(100, d.water));
+      d.happiness = Math.max(0, Math.min(100, d.happiness));
       d.alignment = Math.max(-100, Math.min(100, d.alignment));
 
-      document.getElementById("hungerTxt").textContent = d.hunger + "%";
-      document.getElementById("hungerBar").style.width = d.hunger + "%";
-      document.getElementById("happyTxt").textContent = d.happiness + "%";
+      document.getElementById("foodBar").style.width = d.food + "%";
+      document.getElementById("waterBar").style.width = d.water + "%";
       document.getElementById("happyBar").style.width = d.happiness + "%";
+
+      document.getElementById("nestPatch").textContent = `🪹 Nest: ${d.nestSun || 0}☀️ / ${d.nestMoon || 0}🌙`;
 
       const markerPct = (d.alignment + 100) / 2;
       document.getElementById("alignMarker").style.left = markerPct + "%";
@@ -811,14 +1096,14 @@
       dinoBody.style.setProperty("--dino-color", d.color);
 
       const badge = document.getElementById("alignBadge");
-      dinoEl.classList.remove("dino-hero", "dino-dark", "evo-swim", "evo-fly", "evo-run", "evo-power");
-      badge.classList.remove("align-neutral", "align-hero", "align-dark");
+      dinoEl.classList.remove("dino-light", "dino-dark", "evo-swim", "evo-fly", "evo-run", "evo-power");
+      badge.classList.remove("align-neutral", "align-light", "align-dark");
 
-      if (d.alignment >= 30) {
-        badge.textContent = "Hero";
-        badge.classList.add("align-hero");
-        dinoEl.classList.add("dino-hero");
-      } else if (d.alignment <= -30) {
+      if (d.alignment >= 25) {
+        badge.textContent = "Light";
+        badge.classList.add("align-light");
+        dinoEl.classList.add("dino-light");
+      } else if (d.alignment <= -25) {
         badge.textContent = "Dark";
         badge.classList.add("align-dark");
         dinoEl.classList.add("dino-dark");
@@ -833,14 +1118,246 @@
         evoBadge.textContent = "Form: " + labelMap[d.evolution];
         dinoEl.classList.add("evo-" + d.evolution);
       } else {
-        const maxStat = Math.max(d.swim, d.fly, d.run, d.power);
-        evoBadge.textContent = "Evo: " + maxStat + "/" + EVO_LEVEL;
+        const maxLv = Math.max(getLevel(d.xp.swim), getLevel(d.xp.fly), getLevel(d.xp.run), getLevel(d.xp.power));
+        evoBadge.textContent = "Evo: " + maxLv + "/" + EVO_LEVEL;
+      }
+
+      if (d.missionEnd) {
+        const m = MISSIONS[d.missionKey] || MISSIONS.swim;
+        dinoEl.classList.add("away");
+        missionBanner.classList.add("show");
+        document.getElementById("missionTitle").textContent = `${m.icon} ${d.name}: ${m.label}`;
+      } else {
+        dinoEl.classList.remove("away");
+        missionBanner.classList.remove("show");
       }
 
       dinoEl.style.left = d.x + "%";
       dinoEl.style.top = d.y + "%";
+      renderStatsGrid();
       renderTabs();
+      updateInventoryUI();
     }
+
+    function addXp(dinoObj, statKey, amount) {
+      const oldLv = getLevel(dinoObj.xp[statKey]);
+      dinoObj.xp[statKey] = Math.min(MAX_XP, (dinoObj.xp[statKey] || 0) + amount);
+      const newLv = getLevel(dinoObj.xp[statKey]);
+      return { oldLv, newLv, leveledUp: newLv > oldLv };
+    }
+
+    // Nesting Grounds (Nurture -> Alignment +5/-5 & Stamina +2-4 notches)
+    window.useNestItem = function(kind) {
+      const d = activeDino();
+      if (isBusy || d.missionEnd) {
+        showToast(d.name + " is busy right now!");
+        return;
+      }
+      if ((data.inventory[kind] || 0) > 0) {
+        data.inventory[kind] -= 1;
+      } else if (data.bones >= 25) {
+        data.bones -= 25;
+      } else {
+        showToast("Find in Missions (5% rare drop) or save 25 Bones!");
+        return;
+      }
+
+      const stamNotches = randInt(2, 4);
+      const xpGain = stamNotches * XP_PER_NOTCH;
+      addXp(d, "stamina", xpGain);
+
+      if (kind === "sunbeam") {
+        d.alignment += 5;
+        d.nestSun = (d.nestSun || 0) + 1;
+        spawnFloater(d.x, d.y - 12, `☀️ Light +5, Stam +${stamNotches}`, "#7dd3fc");
+        showToast(`Placed Sunbeam Stone in ${d.name}'s nest!`);
+      } else {
+        d.alignment -= 5;
+        d.nestMoon = (d.nestMoon || 0) + 1;
+        spawnFloater(d.x, d.y - 12, `🌙 Dark +5, Stam +${stamNotches}`, "#f472b6");
+        showToast(`Placed Moonbeam Crystal in ${d.name}'s nest!`);
+      }
+
+      playBeep(720, 0.14, "triangle");
+      updateUI();
+      save();
+    };
+
+    // Food Crate & Water Jug
+    window.useSupply = function(kind) {
+      const d = activeDino();
+      if (isBusy || d.missionEnd) return;
+      if ((data.inventory[kind] || 0) <= 0) {
+        showToast("Win a successful Mission (3+ positive encounters) to earn more!");
+        return;
+      }
+      data.inventory[kind] -= 1;
+      const amt = randInt(15, 40);
+      if (kind === "foodCrate") {
+        d.food = Math.min(100, d.food + amt);
+        spawnFloater(d.x, d.y - 12, "🍖 +Food", "#fde047");
+      } else {
+        d.water = Math.min(100, d.water + amt);
+        spawnFloater(d.x, d.y - 12, "💧 +Water", "#7dd3fc");
+      }
+      playBeep(600, 0.1, "triangle");
+      updateUI();
+      save();
+    };
+
+    // Settings Modal
+    window.openSettingsModal = function() {
+      document.getElementById("soundToggleBtn").textContent = data.soundEnabled ? "ON" : "OFF";
+      document.getElementById("settingsModal").classList.add("open");
+    };
+    window.closeSettingsModal = function() {
+      document.getElementById("settingsModal").classList.remove("open");
+    };
+    window.toggleSound = function() {
+      data.soundEnabled = !data.soundEnabled;
+      document.getElementById("soundToggleBtn").textContent = data.soundEnabled ? "ON" : "OFF";
+      if (data.soundEnabled) playBeep(660, 0.08);
+      save();
+    };
+    window.resetSaveData = function() {
+      if (confirm("Reset all Dino Daycare progress? This cannot be undone.")) {
+        localStorage.removeItem(SAVE_KEY);
+        data = JSON.parse(JSON.stringify(defaultSave));
+        data.dinos = [makeDino("Rexy", DINO_COLORS[0])];
+        closeSettingsModal();
+        updateUI();
+        showToast("Save data reset!");
+      }
+    };
+
+    // Missions (Requires adequate Food & Water, 5 encounters)
+    window.openMissionPicker = function() {
+      const d = activeDino();
+      if (isBusy) return;
+      if (d.missionEnd) {
+        showToast(d.name + " is already on a mission!");
+        return;
+      }
+      if (d.food < MIN_READY_NEED || d.water < MIN_READY_NEED) {
+        showToast(`${d.name} needs more Food & Water before venturing out!`);
+        return;
+      }
+      document.getElementById("missionPickModal").classList.add("open");
+    };
+
+    window.closeMissionPicker = function() {
+      document.getElementById("missionPickModal").classList.remove("open");
+    };
+
+    window.startMission = function(missionKey) {
+      const d = activeDino();
+      closeMissionPicker();
+      if (activeFood && activeFood.el) {
+        activeFood.el.remove();
+        activeFood = null;
+      }
+      d.food = Math.max(0, d.food - 12);
+      d.water = Math.max(0, d.water - 12);
+      d.missionKey = missionKey;
+      d.missionEnd = Date.now() + MISSION_DURATION_MS;
+      playBeep(440, 0.1, "triangle");
+      updateUI();
+      save();
+      showToast(`Sent ${d.name} on ${MISSIONS[missionKey].label}!`);
+    };
+
+    function completeMission(dinoObj) {
+      const mKey = dinoObj.missionKey || "swim";
+      const m = MISSIONS[mKey] || MISSIONS.swim;
+      dinoObj.missionEnd = null;
+      dinoObj.missionKey = null;
+
+      let positiveCount = 0;
+      let totalXp = 0;
+      let treatsFound = 0;
+      const logLines = [];
+
+      for (let i = 1; i <= 5; i++) {
+        const isPos = Math.random() < 0.6;
+        if (isPos) {
+          positiveCount++;
+          const gain = randInt(2, 5);
+          totalXp += gain;
+          addXp(dinoObj, m.stat, gain);
+          let line = `Encounter ${i}: ✅ Positive (+${gain} ${m.stat.toUpperCase()} XP)`;
+          if (Math.random() < 0.10) {
+            if ((data.inventory[m.stat] || 0) < MAX_STACK) {
+              data.inventory[m.stat] = (data.inventory[m.stat] || 0) + 1;
+              treatsFound++;
+              line += ` • Found ${TREAT_NAMES[m.stat]}!`;
+            } else {
+              line += ` • ${TREAT_NAMES[m.stat]} (Inv Full 5/5)`;
+            }
+          }
+          logLines.push(line);
+        } else {
+          logLines.push(`Encounter ${i}: ❌ Negative (no gain)`);
+        }
+      }
+
+      const succeeded = positiveCount >= 3;
+      let summaryHtml = logLines.join("<br>") + "<br><br>";
+
+      if (succeeded) {
+        const bonesEarned = randInt(15, 40);
+        data.bones += bonesEarned;
+        summaryHtml += `<strong>🎉 Success! (${positiveCount}/5 positive)</strong><br>🦴 +${bonesEarned} Bones`;
+        if ((data.inventory[m.supply] || 0) < MAX_STACK) {
+          data.inventory[m.supply] = (data.inventory[m.supply] || 0) + 1;
+          summaryHtml += `<br>+1 ${m.supplyLabel}`;
+        } else {
+          summaryHtml += `<br>${m.supplyLabel} skipped (Inv Full 5/5)`;
+        }
+      } else {
+        summaryHtml += `<strong>Mission Tough (${positiveCount}/5 positive)</strong><br>Need 3+ positive encounters for Bones &amp; Supply Crate/Jug.`;
+      }
+
+      // Rare 5% drop for Sunbeam Stone / Moonbeam Crystal
+      if (Math.random() < 0.05) {
+        const rareKey = Math.random() < 0.5 ? "sunbeam" : "moonbeam";
+        data.inventory[rareKey] = (data.inventory[rareKey] || 0) + 1;
+        summaryHtml += `<br><strong style="color:#fde047;">✨ Rare Drop: ${rareKey === "sunbeam" ? "☀️ Sunbeam Stone" : "🌙 Moonbeam Crystal"}!</strong>`;
+      }
+
+      document.getElementById("missionModalTitle").textContent = succeeded ? "🧭 Mission Success!" : "🧭 Mission Returned";
+      document.getElementById("missionModalSub").textContent = `${dinoObj.name} returned from ${m.icon} ${m.label} (+${totalXp} total XP)`;
+      document.getElementById("missionRewardList").innerHTML = summaryHtml;
+      document.getElementById("missionModal").classList.add("open");
+      playBeep(succeeded ? 760 : 320, 0.16, "triangle");
+
+      updateUI();
+      save();
+      checkEvolution(m.stat);
+    }
+
+    window.closeMissionModal = function() {
+      document.getElementById("missionModal").classList.remove("open");
+    };
+
+    setInterval(() => {
+      const now = Date.now();
+      let anyChanged = false;
+      data.dinos.forEach((d) => {
+        if (d.missionEnd && now >= d.missionEnd) {
+          completeMission(d);
+          anyChanged = true;
+        }
+      });
+
+      const curr = activeDino();
+      if (curr.missionEnd && !anyChanged) {
+        const remaining = Math.max(0, curr.missionEnd - now);
+        const secs = Math.ceil(remaining / 1000);
+        document.getElementById("missionTimerText").textContent = secs + "s remaining";
+        const pct = Math.min(100, ((MISSION_DURATION_MS - remaining) / MISSION_DURATION_MS) * 100);
+        document.getElementById("missionProgressFill").style.width = pct + "%";
+      }
+    }, 200);
 
     // Name & Rename Modal
     window.openNameModal = function(mode) {
@@ -866,10 +1383,7 @@
       }
 
       modal.classList.add("open");
-      setTimeout(() => {
-        input.focus();
-        input.select();
-      }, 80);
+      setTimeout(() => { input.focus(); input.select(); }, 80);
     };
 
     window.closeNameModal = function() {
@@ -893,7 +1407,7 @@
 
     function checkEvolution(statType) {
       const d = activeDino();
-      if (d.evolution || isBusy || d[statType] < EVO_LEVEL) return;
+      if (d.evolution || isBusy || getLevel(d.xp[statType]) < EVO_LEVEL) return;
 
       isBusy = true;
       dinoEl.classList.add("cocoon");
@@ -907,6 +1421,7 @@
         const names = { swim: "Swim", fly: "Fly", run: "Run", power: "Power" };
         showToast(d.name + " evolved into a " + names[statType] + " Dino! 🎉");
         spawnFloater(d.x, d.y - 14, "✨ " + names[statType] + " Form!", "#fde047");
+        playBeep(880, 0.2, "triangle");
         updateUI();
         save();
       }, 3000);
@@ -915,7 +1430,7 @@
     window.buyEgg = function() {
       if (isBusy) return;
       if (data.bones < EGG_COST) {
-        showToast("Need " + EGG_COST + " Bones to buy a Dino Egg!");
+        showToast("Need " + EGG_COST + " Bones from Missions to hatch an Egg!");
         return;
       }
       openNameModal("hatch");
@@ -943,6 +1458,7 @@
         isBusy = false;
         spawnFloater(50, 50, "🐣 Welcome " + dinoName + "!", "#fde047");
         showToast(dinoName + " hatched at Dino Daycare!");
+        playBeep(700, 0.18, "triangle");
         updateUI();
         save();
       }, 2200);
@@ -950,27 +1466,35 @@
 
     dinoEl.addEventListener("pointerdown", (e) => {
       e.stopPropagation();
-      if (isBusy) return;
       const d = activeDino();
+      if (isBusy || d.missionEnd) return;
       d.happiness += 6;
-      d.alignment += 2;
-      data.bones += 5;
       dinoEl.classList.remove("bounce");
       void dinoEl.offsetWidth;
       dinoEl.classList.add("bounce");
-      spawnFloater(d.x, d.y - 10, "❤️ +5 Bones", "#fef3c7");
+      spawnFloater(d.x, d.y - 10, "❤️ +Happy", "#f9a8d4");
+      playBeep(560, 0.06);
       updateUI();
       save();
     });
 
-    window.buyFood = function(type, emoji, label, cost) {
+    window.useOrBuyTreat = function(type, emoji, cost) {
+      const d = activeDino();
       if (isBusy) return;
-      if (data.bones < cost) {
-        showToast("Need more Bones! Pet your Dino or Race.");
+      if (d.missionEnd) {
+        showToast(d.name + " is on a mission right now!");
         return;
       }
 
-      data.bones -= cost;
+      if ((data.inventory[type] || 0) > 0) {
+        data.inventory[type] -= 1;
+      } else if (data.bones >= cost) {
+        data.bones -= cost;
+      } else {
+        showToast(`No ${TREAT_NAMES[type]} or Bones! Send a Dino on a Mission.`);
+        return;
+      }
+
       if (activeFood && activeFood.el) activeFood.el.remove();
 
       const fx = 18 + Math.random() * 64;
@@ -983,11 +1507,11 @@
       el.style.top = fy + "%";
       garden.appendChild(el);
 
-      activeFood = { el, type, x: fx, y: fy, label };
+      activeFood = { el, type, x: fx, y: fy };
       target = { x: fx, y: fy };
       updateUI();
       save();
-      showToast(activeDino().name + " spotted your " + type + " fruit!");
+      showToast(`${d.name} spotted ${TREAT_NAMES[type]}!`);
     };
 
     function eatFood() {
@@ -996,57 +1520,29 @@
       activeFood = null;
       f.el.remove();
 
-      d.hunger += 18;
-      d.happiness += 8;
-
-      if (f.type === "swim") d.swim += 1;
-      if (f.type === "fly") d.fly += 1;
-      if (f.type === "run") d.run += 1;
-      if (f.type === "power") d.power += 1;
-      if (f.type === "hero") d.alignment += 12;
-      if (f.type === "dark") d.alignment -= 12;
+      const xpGain = randInt(15, 50);
+      const res = addXp(d, f.type, xpGain);
+      d.food = Math.min(100, d.food + 8);
+      d.happiness = Math.min(100, d.happiness + 8);
 
       dinoEl.classList.remove("bounce");
       void dinoEl.offsetWidth;
       dinoEl.classList.add("bounce");
+      playBeep(640, 0.09, "triangle");
 
-      const color = f.type === "hero" ? "#7dd3fc" : f.type === "dark" ? "#ff4d8d" : "#fef08a";
-      spawnFloater(d.x, d.y - 12, f.label, color);
+      const msg = res.leveledUp ? `⬆️ Lv ${res.newLv}! (+${xpGain} XP)` : `+${xpGain} ${f.type.toUpperCase()} XP`;
+      spawnFloater(d.x, d.y - 12, msg, "#fef08a");
       updateUI();
       save();
-
-      if (["swim", "fly", "run", "power"].includes(f.type)) {
-        checkEvolution(f.type);
-      }
+      checkEvolution(f.type);
     }
 
-    function spawnBone() {
-      const existing = garden.querySelectorAll(".bone-pickup").length;
-      if (existing >= 4) return;
-
-      const bx = 14 + Math.random() * 72;
-      const by = 36 + Math.random() * 44;
-
-      const b = document.createElement("div");
-      b.className = "bone-pickup";
-      b.textContent = "🦴";
-      b.style.left = bx + "%";
-      b.style.top = by + "%";
-      b.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
-        data.bones += 10;
-        spawnFloater(bx, by - 4, "+10 Bones", "#fef3c7");
-        b.remove();
-        updateUI();
-        save();
-      });
-      garden.appendChild(b);
-    }
-
-    // Mini-Game: Dino Dash Race
     window.startRace = function() {
-      if (isBusy) return;
       const d = activeDino();
+      if (isBusy || d.missionEnd) {
+        showToast(d.name + " is busy right now!");
+        return;
+      }
       const modal = document.getElementById("raceModal");
       const rP = document.getElementById("rPlayer");
       const r1 = document.getElementById("rBot1");
@@ -1067,9 +1563,9 @@
       r1.style.left = "6px";
       r2.style.left = "6px";
 
-      const statAvg = (d.swim + d.fly + d.run + d.power) / 4;
+      const avgLv = (getLevel(d.xp.swim) + getLevel(d.xp.fly) + getLevel(d.xp.run) + getLevel(d.xp.power) + getLevel(d.xp.stamina)) / 5;
       const evoBonus = d.evolution ? 1.25 : 0;
-      const playerBase = 2.0 + Math.min(statAvg * 0.14, 3.2) + evoBonus;
+      const playerBase = 2.0 + Math.min(avgLv * 0.14, 3.2) + evoBonus;
 
       clearInterval(raceTimer);
       raceTimer = setInterval(() => {
@@ -1083,19 +1579,17 @@
 
         if (pPos >= 100 || b1Pos >= 100 || b2Pos >= 100) {
           clearInterval(raceTimer);
-          let reward = 10;
           if (pPos >= b1Pos && pPos >= b2Pos) {
-            reward = 40;
-            res.textContent = "🏆 1st Place! +40 Bones!";
+            res.textContent = "🏆 1st Place! " + d.name + " is thrilled!";
+            d.happiness += 10;
           } else if (pPos >= b1Pos || pPos >= b2Pos) {
-            reward = 20;
-            res.textContent = "🥈 2nd Place! +20 Bones!";
+            res.textContent = "🥈 2nd Place! Great run!";
+            d.happiness += 6;
           } else {
-            reward = 10;
-            res.textContent = "🥉 3rd Place! +10 Bones!";
+            res.textContent = "🥉 3rd Place! Good effort!";
+            d.happiness += 4;
           }
-          data.bones += reward;
-          d.happiness += 5;
+          playBeep(780, 0.14, "triangle");
           updateUI();
           save();
           btn.disabled = false;
@@ -1113,7 +1607,7 @@
       lastTime = now;
       const d = activeDino();
 
-      if (!isBusy) {
+      if (!isBusy && !d.missionEnd) {
         if (!activeFood) {
           wanderTimer -= dt;
           if (wanderTimer <= 0) {
@@ -1141,20 +1635,19 @@
       requestAnimationFrame(loop);
     }
 
-    setInterval(spawnBone, 7000);
-    setTimeout(spawnBone, 1500);
-    setTimeout(spawnBone, 3200);
-
     setInterval(() => {
       const d = activeDino();
-      d.hunger -= 1;
-      d.happiness -= 0.5;
-      updateUI();
-      save();
+      if (!d.missionEnd) {
+        d.food -= 0.8;
+        d.water -= 0.8;
+        d.happiness -= 0.4;
+        updateUI();
+        save();
+      }
     }, 10000);
 
     updateUI();
-    showToast("Welcome to Dino Daycare!");
+    showToast("Keep Food & Water up to send Dinos on Missions!");
     requestAnimationFrame(loop);
   </script>
 </body>
